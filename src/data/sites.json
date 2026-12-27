@@ -157,6 +157,13 @@
     "imageUrl": "https://plaintextproject.online/images/mataroa/mataroa-sample-post-editing.png"
   },
   {
+    "name": "WriteFreely",
+    "url": "https://writefreely.org/",
+    "description": "A minimalist, federated, self-hosted blogging platform with a distraction-free Markdown editor and clean, readable blogs.",
+    "screenshot": "https://pen.writefree.ly/read",
+    "repo": "https://github.com/writefreely/writefreely"
+  },
+  {
     "name": "wttr.in",
     "url": "https://wttr.in/",
     "description": "Weather in the browser or terminal, drawn in ANSI colour and plain text. Charmingly minimal."
