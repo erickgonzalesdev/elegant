@@ -1,0 +1,32 @@
+name: Suggest a site
+description: Recommend a minimal, suckless, or elegant site or web app.
+title: "Site suggestion: "
+labels: ["suggestion"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Suckless
+        - Minimal
+        - Elegant
+        - Reading
+        - Apps
+        - Small web
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it belong?
+      description: A sentence or two on what makes it great.
+    validations:
+      required: true

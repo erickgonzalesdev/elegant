@@ -1,0 +1,10 @@
+---
+import { href, REPO_URL } from '../lib/site';
+---
+
+<footer class="site-footer">
+  <p>Built with <a href="https://astro.build/">Astro</a>. No trackers, no cookies, no client-side JavaScript.</p>
+  <p>
+    <a href={href('sites.json')}>sites.json</a>{REPO_URL && <> · <a href={REPO_URL}>GitHub</a></>}
+  </p>
+</footer>

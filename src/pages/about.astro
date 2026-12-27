@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, REPO_URL } from '../lib/site';
+import { sites } from '../data/sites';
+
+const submitUrl = REPO_URL ? `${REPO_URL}/issues/new?template=suggest.yml` : '';
+const sourceUrl = REPO_URL ? `${REPO_URL}/blob/main/src/data/sites.ts` : '';
+---
+
+<Base
+  title="About"
+  description="What leanweb is, what gets included, and how to suggest a site."
+>
+  <header class="page-head">
+    <p class="eyebrow"><a href={href('')}>Index</a> / About</p>
+    <h1>About</h1>
+    <p class="lede">A small catalogue of websites that do more with less.</p>
+  </header>
+
+  <div class="prose">
+    <h2>What this is</h2>
+    <p>
+      leanweb is a hand-picked index of {sites.length} sites and web apps that embody
+      minimalism, the suckless philosophy, or plain old-fashioned craft. Some are famous, some
+      are small personal corners of the web. All of them are worth a click.
+    </p>
+    <p>
+      It is not a ranking and there are no scores. If a site is here, it earned its place by
+      being small, fast, readable, or quietly beautiful — usually a few of those at once.
+    </p>
+
+    <h2>What counts</h2>
+    <p>A site makes the cut when most of these are true:</p>
+    <ol class="criteria">
+      <li>
+        <strong>Does one thing well.</strong> Narrow job, sharp focus, no feature creep.
+      </li>
+      <li>
+        <strong>Loads fast on purpose.</strong> Little or no JavaScript, few requests, pages
+        that feel instant.
+      </li>
+      <li>
+        <strong>Designed with restraint.</strong> Clear hierarchy, readable type, generous
+        space — or a gloriously plain lack of it.
+      </li>
+      <li>
+        <strong>Respects the visitor.</strong> No pop-ups, dark patterns, autoplay, or
+        tracking.
+      </li>
+      <li>
+        <strong>Has staying power.</strong> Simpler things age well. Many of these have barely
+        changed in years and are better for it.
+      </li>
+    </ol>
+
+    <h2>Suggest a site</h2>
+    {
+      submitUrl && (
+        <p>
+          Missing something great? <a href={submitUrl}>Open an issue</a> with the URL and a
+          sentence on why it belongs, or send a pull request.
+        </p>
+      )
+    }
+    <p>
+      Every entry lives in a single file: {sourceUrl ? <a href={sourceUrl}><code>src/data/sites.ts</code></a> : <code>src/data/sites.ts</code>}.
+      Add an object with a name, URL, category, and a one-line description. Keep it short and
+      honest.
+    </p>
+
+    <h2>Colophon</h2>
+    <p>
+      Built with <a href="https://astro.build/">Astro</a> and served as static files from
+      GitHub Pages. No client-side JavaScript, no web fonts, no analytics, no cookies. One
+      hand-written stylesheet handles everything, and light or dark mode follows your system
+      preference.
+    </p>
+    <p>
+      The whole catalogue is available as <a href={href('sites.json')}>sites.json</a> if you
+      want to remix or reuse it.
+    </p>
+  </div>
+</Base>

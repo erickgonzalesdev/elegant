@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteList from '../../components/SiteList.astro';
+import { categories, sitesIn } from '../../data/sites';
+import type { Category } from '../../data/sites';
+import { href } from '../../lib/site';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { category: category.id },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const items = sitesIn(category.id);
+const current = categories.findIndex((c) => c.id === category.id);
+const prev = categories[(current - 1 + categories.length) % categories.length];
+const next = categories[(current + 1) % categories.length];
+---
+
+<Base
+  title={category.name}
+  description={`${category.blurb} ${items.length} hand-picked entries in ${category.name}.`}
+>
+  <header class="page-head">
+    <p class="eyebrow"><a href={href('')}>Index</a> / {category.name}</p>
+    <h1>{category.name} <sup class="count">{String(items.length).padStart(2, '0')}</sup></h1>
+    <p class="lede">{category.blurb}</p>
+  </header>
+
+  <SiteList sites={items} />
+
+  <nav class="pager" aria-label="Categories">
+    <a href={href(`category/${prev.id}/`)}>
+      <span class="pager-dir">← Previous</span>
+      <span>{prev.name}</span>
+    </a>
+    <a class="pager-next" href={href(`category/${next.id}/`)}>
+      <span class="pager-dir">Next →</span>
+      <span>{next.name}</span>
+    </a>
+  </nav>
+</Base>

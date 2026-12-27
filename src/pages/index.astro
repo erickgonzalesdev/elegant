@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteList from '../components/SiteList.astro';
+import { categories, featuredSites, sites, sitesIn } from '../data/sites';
+import { href } from '../lib/site';
+
+const featured = featuredSites();
+const total = sites.length;
+---
+
+<Base>
+  <section class="hero">
+    <h1>A field guide to the <em>lean web</em>.</h1>
+    <p class="lede">
+      A hand-picked collection of minimal, suckless, and elegant websites and web apps — sites
+      that load fast, respect your attention, and treat restraint as a design choice.
+    </p>
+    <p class="stats">
+      <span>{total} sites</span>
+      <span>{categories.length} categories</span>
+      <span>0 bytes of JavaScript</span>
+    </p>
+  </section>
+
+  <nav class="cat-strip" aria-label="Jump to category">
+    {
+      categories.map((category) => (
+        <a href={`#${category.id}`}>
+          {category.name}
+          <span aria-hidden="true">{String(sitesIn(category.id).length).padStart(2, '0')}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <section class="home-section" aria-labelledby="picks-title">
+    <header class="section-head">
+      <h2 id="picks-title">Start here</h2>
+      <span class="section-meta">Six good places to begin</span>
+    </header>
+    <ol class="picks">
+      {
+        featured.map((site) => (
+          <li class="pick">
+            <p class="pick-cat">{categories.find((c) => c.id === site.category)?.name}</p>
+            <h3 class="pick-name">
+              <a href={site.url} target="_blank" rel="noopener noreferrer">
+                {site.name}
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </h3>
+            <p class="pick-desc">{site.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  {
+    categories.map((category) => (
+      <section class="category" id={category.id} aria-labelledby={`${category.id}-title`}>
+        <header class="section-head">
+          <h2 id={`${category.id}-title`}>
+            <a href={href(`category/${category.id}/`)}>{category.name}</a>
+          </h2>
+          <span class="section-meta">
+            {String(sitesIn(category.id).length).padStart(2, '0')} sites
+          </span>
+        </header>
+        <p class="section-blurb">{category.blurb}</p>
+        <SiteList sites={sitesIn(category.id)} />
+      </section>
+    ))
+  }
+</Base>
