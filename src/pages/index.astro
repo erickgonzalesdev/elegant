@@ -8,22 +8,21 @@ const total = sites.length;
 
 <Base>
   <section class="hero">
-    <h1>A gallery of <em>elegant web design</em>.</h1>
+    <h1>A gallery of <em>elegant web apps</em>.</h1>
     <p class="lede">
       In the spirit of r/unixporn and r/unixart — but for the web: a hand-picked gallery of
-      minimal, suckless, and quietly beautiful web apps and sites that treat restraint as a
-      craft.
+      minimal, suckless, and quietly beautiful web apps that treat restraint as a craft.
     </p>
     <p class="stats">
-      <span>{total} apps &amp; sites</span>
+      <span>{total} web apps</span>
       <span>0 bytes of JavaScript</span>
     </p>
   </section>
 
-  <section class="gallery" aria-label="Gallery of apps and sites">
+  <section class="gallery" aria-label="Gallery of web apps">
     <div class="gallery-bar">
-      <span>All entries</span>
-      <span>{String(total).padStart(2, '0')} entries</span>
+      <span>All apps</span>
+      <span>{String(total).padStart(2, '0')} apps</span>
     </div>
 
     <ul class="gallery-grid">
@@ -55,6 +54,15 @@ const total = sites.length;
                 <p class="card-desc">{site.description}</p>
               </div>
             </a>
+            {
+              site.repo && (
+                <p class="card-repo">
+                  <a href={site.repo} target="_blank" rel="noopener noreferrer">
+                    Source ↗
+                  </a>
+                </p>
+              )
+            }
           </li>
         ))
       }

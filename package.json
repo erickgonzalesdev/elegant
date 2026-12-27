@@ -1,6 +1,6 @@
 {
   "name": "elegant",
-  "description": "A hand-picked gallery of minimal, suckless & elegant web design and web apps.",
+  "description": "A hand-picked gallery of minimal, suckless & elegant web apps.",
   "type": "module",
   "version": "0.1.0",
   "private": true,

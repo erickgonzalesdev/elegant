@@ -9,9 +9,9 @@ export function href(path = ''): string {
 }
 
 export const SITE_NAME = 'elegant';
-export const SITE_TITLE = 'elegant — a gallery of elegant web apps & design';
+export const SITE_TITLE = 'elegant — a gallery of elegant web apps';
 export const SITE_TAGLINE =
-  'A hand-picked gallery of minimal, suckless & elegant web apps and web design.';
+  'A hand-picked gallery of minimal, suckless & quietly elegant web apps.';
 
 /** Link to the source repository; override with PUBLIC_REPO_URL for forks. */
 export const REPO_URL =

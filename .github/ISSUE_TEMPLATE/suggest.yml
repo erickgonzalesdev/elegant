@@ -1,5 +1,5 @@
-name: Suggest an app or site
-description: Recommend a minimal, suckless, or elegant web app or site for the gallery.
+name: Suggest an app
+description: Recommend a minimal, suckless, or elegant web app for the gallery.
 title: "Suggestion: "
 labels: ["suggestion"]
 body:
@@ -14,6 +14,6 @@ body:
     id: why
     attributes:
       label: Why does it belong?
-      description: A sentence or two on what makes it great.
+      description: A sentence or two on what makes the app great and what view shows it best.
     validations:
       required: true

@@ -1,8 +1,8 @@
 # elegant
 
-_A gallery of elegant web design_ — minimal web apps first, with room for great hand-made sites too.
+_A gallery of elegant web apps._
 
-A hand-picked, uncategorized gallery of minimal, suckless, and quietly beautiful web apps and sites, each shown with an 800×500 screenshot. App entries show the app itself, not its marketing homepage or repository page. Built with [Astro](https://astro.build/) and output as plain static files for Cloudflare. No client-side JavaScript, no web fonts, no analytics, one hand-written stylesheet.
+A hand-picked, uncategorized gallery of minimal, suckless, and quietly beautiful web apps, each shown with an 800×500 screenshot. Every entry shows the app itself, not its marketing homepage or repository page. Built with [Astro](https://astro.build/) and output as plain static files for Cloudflare. No client-side JavaScript, no web fonts, no analytics, one hand-written stylesheet.
 
 ## Local development
 
@@ -15,13 +15,13 @@ npm run preview  # preview the production build
 
 Requires Node 22.23.4 or newer (pinned in `.nvmrc`).
 
-## Adding a site or app
+## Adding an app
 
 ### Quick way
 
 ```sh
 npm run add -- https://example.com/
-npm run add -- example.com --name "Example" --description "A tiny, fast site worth seeing."
+npm run add -- example.com --name "Example" --description "A tiny, fast app worth seeing."
 ```
 
 `npm run add` grabs an 800×500 screenshot into `public/thumbs/<host-slug>.webp`, reads the page title and meta description when you don't pass them, and appends the entry to `src/data/sites.json`. Review the auto-filled name/description afterwards — hand-written ones are always better.
@@ -34,7 +34,7 @@ npm run add -- example.com --name "Example" --description "A tiny, fast site wor
    {
      "name": "Example",
      "url": "https://example.com/",
-     "description": "A tiny, fast site worth seeing."
+     "description": "A tiny, fast app worth seeing."
    }
    ```
 
@@ -54,7 +54,8 @@ npm run add -- example.com --name "Example" --description "A tiny, fast site wor
 
    - `screenshot` — page URL to capture instead of `url` (for example a public app view).
    - `imageUrl` — direct image URL to download (for example an official app screenshot).
-   - `fit` — `"cover"` (default, fills the frame) or `"contain"` (pads tall screenshots onto white so the whole UI stays visible).
+   - `fit` — `"cover"` (default, fills the frame) or `"contain"` (pads wide or tall screenshots onto white so the whole UI stays visible).
+   - `repo` — optional source repository URL, shown as a small "Source" link under the card.
 
 2. Fetch the missing screenshot:
 
@@ -100,7 +101,7 @@ npx wrangler deploy
 
 ```text
 src/
-  data/sites.json           # the gallery entries (name, url, description, optional image/screenshot/imageUrl/fit)
+  data/sites.json           # the gallery entries (name, url, description, optional image/screenshot/imageUrl/fit/repo)
   data/sites.ts             # types, hostname slugs and thumbnail-name helpers
   layouts/Base.astro        # HTML shell, meta tags, skip link
   components/Header.astro

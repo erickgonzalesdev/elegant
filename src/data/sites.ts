@@ -6,7 +6,7 @@ export interface SiteInput {
   description: string;
   /**
    * Optional base filename (without extension) for the thumbnail in public/thumbs/.
-   * Defaults to a slug of the hostname, e.g. "suckless-org".
+   * Defaults to a slug of the hostname, e.g. "example-com".
    */
   image?: string;
   /** Optional page URL to capture instead of `url`, e.g. a specific app view. */
@@ -15,6 +15,8 @@ export interface SiteInput {
   imageUrl?: string;
   /** How to fit the source into the 800x500 frame. Defaults to "cover". */
   fit?: 'cover' | 'contain';
+  /** Optional source repository URL, linked under the card. */
+  repo?: string;
 }
 
 export interface Site extends SiteInput {

@@ -261,12 +261,14 @@ a:hover .arrow {
 
 .card {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-link {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
   color: inherit;
   text-decoration: none;
 }
@@ -344,6 +346,22 @@ a:hover .arrow {
   font-size: 0.92rem;
   line-height: 1.55;
   text-wrap: pretty;
+}
+
+.card-repo {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.05em;
+}
+
+.card-repo a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.card-repo a:hover {
+  color: var(--accent);
 }
 
 /* ── Page heads, prose, 404 ─────────────────────────────────────────────── */

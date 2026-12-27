@@ -14,6 +14,7 @@ export const GET: APIRoute = () => {
       description: site.description,
       host: site.host,
       image: href(`thumbs/${site.thumb}`),
+      ...(site.repo ? { repo: site.repo } : {}),
     })),
   };
 
