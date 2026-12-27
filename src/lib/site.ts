@@ -13,5 +13,6 @@ export const SITE_TITLE = 'elegant — a gallery of elegant web design';
 export const SITE_TAGLINE =
   'A hand-picked gallery of minimal, suckless & elegant web design and web apps.';
 
-/** Optional link to the source repository (set in the deploy workflow). */
-export const REPO_URL = import.meta.env.PUBLIC_REPO_URL ?? '';
+/** Link to the source repository; override with PUBLIC_REPO_URL for forks. */
+export const REPO_URL =
+  import.meta.env.PUBLIC_REPO_URL ?? 'https://github.com/erickgonzalesdev/elegant';

@@ -21,7 +21,7 @@ This is a fully static site: no adapter, no functions, no server runtime. Build 
 
 ### Git integration (recommended)
 
-1. Push this repository to GitHub or GitLab.
+1. The repository is already on GitHub at https://github.com/erickgonzalesdev/elegant.
 2. In the Cloudflare dashboard, open **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
 3. Use these build settings:
    - **Framework preset**: Astro (or None)
@@ -32,7 +32,7 @@ This is a fully static site: no adapter, no functions, no server runtime. Build 
 
 Optional environment variables:
 
-- `PUBLIC_REPO_URL` — e.g. `https://github.com/you/elegant`. Enables the "Suggest" link in the header and the GitHub link in the footer.
+- `PUBLIC_REPO_URL` — defaults to `https://github.com/erickgonzalesdev/elegant`. Override if you fork or rename the repo; enables the "Suggest" link in the header and the GitHub link in the footer.
 - `SITE` — e.g. `https://elegant.example.com`. Overrides the canonical site URL if you attach a custom domain.
 - `BASE_PATH` — only needed if you serve the site from a sub-path; leave unset for Cloudflare Pages.
 
