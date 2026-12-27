@@ -1,8 +1,8 @@
-# leanweb
+# elegant
 
-A hand-picked showcase of minimal, suckless, and elegant web design and web apps.
+_A gallery of elegant web design_ — in the spirit of r/unixporn and r/unixart, but for websites.
 
-Built with [Astro](https://astro.build/), output as plain static files for GitHub Pages. No client-side JavaScript, no web fonts, no analytics, one hand-written stylesheet.
+A hand-picked collection of minimal, suckless, and quietly beautiful web design and web apps. Built with [Astro](https://astro.build/) and output as plain static files for Cloudflare Pages. No client-side JavaScript, no web fonts, no analytics, one hand-written stylesheet.
 
 ## Local development
 
@@ -13,26 +13,34 @@ npm run build    # static build into dist/
 npm run preview  # preview the production build
 ```
 
-Requires Node 22.23.4 or newer.
+Requires Node 22.23.4 or newer (pinned in `.nvmrc`).
 
-## Deploying to GitHub Pages
+## Deploying to Cloudflare Pages
 
-1. Push this repository to GitHub (default branch `main`).
-2. In the repository settings, open **Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. Push to `main` (or run the **Deploy to GitHub Pages** workflow manually).
+This is a fully static site: no adapter, no functions, no server runtime. Build command `npm run build`, output directory `dist`.
 
-The workflow in `.github/workflows/deploy.yml` builds the site and publishes `dist/`. It automatically sets:
+### Git integration (recommended)
 
-- `SITE` to `https://<owner>.github.io`
-- `BASE_PATH` to `/<repo>` (or `/` when the repo is `<owner>.github.io`)
-- `PUBLIC_REPO_URL` to the GitHub repository, which enables the "Suggest" and "sites.json / GitHub" links
+1. Push this repository to GitHub or GitLab.
+2. In the Cloudflare dashboard, open **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
+3. Use these build settings:
+   - **Framework preset**: Astro (or None)
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+   - **Node version**: read from `.nvmrc` (22.24.0); you can also set `NODE_VERSION=22` in the project's environment variables
+4. Save and deploy. Every push to the production branch redeploys automatically, and pull requests get preview URLs.
 
-For a custom domain, update `SITE` and `BASE_PATH` in the workflow, then add the domain in GitHub Pages settings.
+Optional environment variables:
 
-To preview a project-page build locally:
+- `PUBLIC_REPO_URL` — e.g. `https://github.com/you/elegant`. Enables the "Suggest" link in the header and the GitHub link in the footer.
+- `SITE` — e.g. `https://elegant.example.com`. Overrides the canonical site URL if you attach a custom domain.
+- `BASE_PATH` — only needed if you serve the site from a sub-path; leave unset for Cloudflare Pages.
+
+### Direct upload with Wrangler
 
 ```sh
-SITE=https://example.github.io BASE_PATH=/showcase npm run build && npm run preview
+npm run build
+npx wrangler pages deploy dist --project-name elegant
 ```
 
 ## Adding or editing a site
@@ -53,9 +61,9 @@ Categories and their blurbs are defined at the top of the same file. The homepag
 
 ## Structure
 
-```
+```text
 src/
-  data/sites.ts             # the whole catalogue (50 sites, 6 categories)
+  data/sites.ts             # the whole gallery (54 sites, 6 categories)
   layouts/Base.astro        # HTML shell, meta tags, skip link
   components/Header.astro
   components/Footer.astro
@@ -69,7 +77,7 @@ src/
   lib/site.ts               # base-path helper and site constants
 public/
   favicon.svg
-  .nojekyll
+.nvmrc                      # Node version for Cloudflare Pages
 ```
 
 ## Licence

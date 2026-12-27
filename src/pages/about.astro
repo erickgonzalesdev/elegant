@@ -9,20 +9,21 @@ const sourceUrl = REPO_URL ? `${REPO_URL}/blob/main/src/data/sites.ts` : '';
 
 <Base
   title="About"
-  description="What leanweb is, what gets included, and how to suggest a site."
+  description="What elegant is, what gets included, and how to suggest a site."
 >
   <header class="page-head">
     <p class="eyebrow"><a href={href('')}>Index</a> / About</p>
     <h1>About</h1>
-    <p class="lede">A small catalogue of websites that do more with less.</p>
+    <p class="lede">A small gallery of websites that do more with less.</p>
   </header>
 
   <div class="prose">
     <h2>What this is</h2>
     <p>
-      leanweb is a hand-picked index of {sites.length} sites and web apps that embody
-      minimalism, the suckless philosophy, or plain old-fashioned craft. Some are famous, some
-      are small personal corners of the web. All of them are worth a click.
+      elegant is a hand-picked gallery of {sites.length} sites and web apps that embody
+      minimalism, the suckless philosophy, or plain old-fashioned craft. Think of it as
+      r/unixporn or r/unixart for elegant web design: some are famous, some are small personal
+      corners of the web, and all of them are worth a click.
     </p>
     <p>
       It is not a ranking and there are no scores. If a site is here, it earned its place by
@@ -71,12 +72,12 @@ const sourceUrl = REPO_URL ? `${REPO_URL}/blob/main/src/data/sites.ts` : '';
     <h2>Colophon</h2>
     <p>
       Built with <a href="https://astro.build/">Astro</a> and served as static files from
-      GitHub Pages. No client-side JavaScript, no web fonts, no analytics, no cookies. One
+      Cloudflare Pages. No client-side JavaScript, no web fonts, no analytics, no cookies. One
       hand-written stylesheet handles everything, and light or dark mode follows your system
       preference.
     </p>
     <p>
-      The whole catalogue is available as <a href={href('sites.json')}>sites.json</a> if you
+      The whole gallery is available as <a href={href('sites.json')}>sites.json</a> if you
       want to remix or reuse it.
     </p>
   </div>

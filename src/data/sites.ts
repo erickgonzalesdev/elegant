@@ -200,6 +200,13 @@ const siteList: Site[] = [
       "An off-grid art collective's living library of sailing, small software, and hand-made tools.",
   },
   {
+    name: 'XXIIVV Wiki',
+    url: 'https://wiki.xxiivv.com/site/home.html',
+    category: 'elegant',
+    description:
+      "Devine Lu Linvega's sprawling personal wiki — notes on software, art, and living, laid out like a hand-kept notebook.",
+  },
+  {
     name: 'The Monospace Web',
     url: 'https://owickstrom.github.io/the-monospace-web/',
     category: 'elegant',
@@ -286,6 +293,27 @@ const siteList: Site[] = [
     description:
       'A code forge built around mailing lists and plain HTML, with no JavaScript and pages that load in a blink.',
     featured: true,
+  },
+  {
+    name: 'gamja',
+    url: 'https://codeberg.org/emersion/gamja',
+    category: 'apps',
+    description:
+      'A simple, self-hostable IRC web client from the maker of soju — clean, focused, and free of clutter.',
+  },
+  {
+    name: 'Mox',
+    url: 'https://www.xmox.nl/',
+    category: 'apps',
+    description:
+      'A modern, all-in-one mail server with webmail and a clean admin interface — self-hosting email without the sprawl.',
+  },
+  {
+    name: 'Miniflux',
+    url: 'https://miniflux.app/',
+    category: 'apps',
+    description:
+      'A minimalist, opinionated feed reader you can self-host: one binary, keyboard shortcuts, and a calm reading view.',
   },
   {
     name: 'Bear Blog',

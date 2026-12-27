@@ -4,7 +4,7 @@ import { SITE_TAGLINE } from '../lib/site';
 
 export const GET: APIRoute = () => {
   const body = {
-    name: 'leanweb',
+    name: 'elegant',
     description: SITE_TAGLINE,
     count: sites.length,
     categories,

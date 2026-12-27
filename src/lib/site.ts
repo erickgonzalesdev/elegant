@@ -8,10 +8,10 @@ export function href(path = ''): string {
   return `${BASE}${path.replace(/^\/+/, '')}`;
 }
 
-export const SITE_NAME = 'leanweb';
-export const SITE_TITLE = 'leanweb — minimal, suckless & elegant web design';
+export const SITE_NAME = 'elegant';
+export const SITE_TITLE = 'elegant — a gallery of elegant web design';
 export const SITE_TAGLINE =
-  'A hand-picked showcase of minimal, suckless & elegant web design and web apps.';
+  'A hand-picked gallery of minimal, suckless & elegant web design and web apps.';
 
 /** Optional link to the source repository (set in the deploy workflow). */
 export const REPO_URL = import.meta.env.PUBLIC_REPO_URL ?? '';

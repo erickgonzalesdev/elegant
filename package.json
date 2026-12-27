@@ -1,6 +1,6 @@
 {
-  "name": "leanweb",
-  "description": "A hand-picked showcase of minimal, suckless & elegant web design and web apps.",
+  "name": "elegant",
+  "description": "A hand-picked gallery of minimal, suckless & elegant web design and web apps.",
   "type": "module",
   "version": "0.1.0",
   "private": true,
