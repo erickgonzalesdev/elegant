@@ -9,6 +9,12 @@ export interface SiteInput {
    * Defaults to a slug of the hostname, e.g. "suckless-org".
    */
   image?: string;
+  /** Optional page URL to capture instead of `url`, e.g. a specific app view. */
+  screenshot?: string;
+  /** Optional direct image URL to use as the thumbnail, e.g. an official app screenshot. */
+  imageUrl?: string;
+  /** How to fit the source into the 800x500 frame. Defaults to "cover". */
+  fit?: 'cover' | 'contain';
 }
 
 export interface Site extends SiteInput {

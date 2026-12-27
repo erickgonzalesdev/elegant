@@ -1,6 +1,6 @@
-name: Suggest a site
-description: Recommend a minimal, suckless, or elegant site or web app for the gallery.
-title: "Site suggestion: "
+name: Suggest an app or site
+description: Recommend a minimal, suckless, or elegant web app or site for the gallery.
+title: "Suggestion: "
 labels: ["suggestion"]
 body:
   - type: input

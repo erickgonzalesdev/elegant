@@ -115,50 +115,84 @@ async function fetchMicrolink(url) {
   return buf;
 }
 
+/** Download a direct image URL (official app screenshot or project asset). */
+async function fetchImage(url, referer) {
+  const res = await fetch(url, {
+    headers: {
+      'user-agent': USER_AGENT,
+      accept: 'image/*,*/*;q=0.8',
+      ...(referer ? { referer } : {}),
+    },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(75_000),
+  });
+  if (!res.ok) throw new Error(`imageUrl HTTP ${res.status}`);
+  const type = res.headers.get('content-type') ?? '';
+  if (!type.startsWith('image/')) throw new Error(`imageUrl returned ${type || 'no content-type'}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length < 1000) throw new Error('imageUrl response too small');
+  return buf;
+}
+
 /**
- * Fetch an 800x500 screenshot of `url` and save it as a WebP at `destPath`.
- * Falls back to Microlink when thum.io fails or returns an obviously blank page
- * (for example "access denied: old browser" pages).
+ * Fetch an 800x500 thumbnail for a site entry and save it as WebP at `destPath`.
+ *
+ * - `site.imageUrl` downloads a direct image (e.g. an official app screenshot).
+ * - `site.screenshot` captures a different page than `site.url` (e.g. an app view).
+ * - Otherwise `site.url` is captured via thum.io, falling back to Microlink when
+ *   thum.io fails or returns an obviously blank page.
+ * - `site.fit: "contain"` pads to 8:5 instead of cropping (for taller screenshots).
  */
-export async function downloadThumb(url, destPath) {
+export async function downloadThumb(site, destPath) {
+  const captureUrl = site.screenshot || site.url;
   let buffer;
   let source = 'thum.io';
   let thumError;
 
-  try {
-    buffer = await fetchThumbnail(url);
-  } catch (err) {
-    thumError = err;
-  }
-
-  let score = buffer ? await visualScore(buffer) : -1;
-
-  if (score < 10) {
+  if (site.imageUrl) {
+    buffer = await fetchImage(site.imageUrl, site.url);
+    source = 'imageUrl';
+  } else {
     try {
-      const fallback = await fetchMicrolink(url);
-      const fallbackScore = await visualScore(fallback);
-      if (!buffer || fallbackScore > score) {
-        buffer = fallback;
-        score = fallbackScore;
-        source = 'microlink';
-      }
+      buffer = await fetchThumbnail(captureUrl);
     } catch (err) {
-      if (!buffer) {
-        throw new Error(
-          `thum.io failed (${thumError?.message ?? 'unknown'}) and microlink failed (${err.message})`,
-        );
+      thumError = err;
+    }
+
+    let score = buffer ? await visualScore(buffer) : -1;
+
+    if (score < 10) {
+      try {
+        const fallback = await fetchMicrolink(captureUrl);
+        const fallbackScore = await visualScore(fallback);
+        if (!buffer || fallbackScore > score) {
+          buffer = fallback;
+          score = fallbackScore;
+          source = 'microlink';
+        }
+      } catch (err) {
+        if (!buffer) {
+          throw new Error(
+            `thum.io failed (${thumError?.message ?? 'unknown'}) and microlink failed (${err.message})`,
+          );
+        }
       }
+    }
+
+    if (!buffer) {
+      throw thumError ?? new Error('no screenshot returned');
     }
   }
 
-  if (!buffer) {
-    throw thumError ?? new Error('no screenshot returned');
-  }
-
   await fs.promises.mkdir(path.dirname(destPath), { recursive: true });
-  const info = await sharp(buffer)
-    .resize(800, 500, { fit: 'cover', position: 'top' })
-    .webp({ quality: 80, effort: 4 })
-    .toFile(destPath);
-  return { bytes: info.size, width: info.width, height: info.height, source };
+  const fit = site.fit === 'contain' ? 'contain' : 'cover';
+  const resized = sharp(buffer).resize(
+    800,
+    500,
+    fit === 'contain'
+      ? { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } }
+      : { fit: 'cover', position: 'top' },
+  );
+  const info = await resized.flatten({ background: '#ffffff' }).webp({ quality: 80, effort: 4 }).toFile(destPath);
+  return { bytes: info.size, width: info.width, height: info.height, source, fit };
 }

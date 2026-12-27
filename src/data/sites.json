@@ -1,5 +1,154 @@
 [
   {
+    "name": "Miniflux",
+    "url": "https://miniflux.app/",
+    "description": "A minimalist, opinionated feed reader you can self-host: one binary, keyboard shortcuts, and a calm reading view.",
+    "imageUrl": "https://miniflux.app/images/entry_view.png",
+    "fit": "contain"
+  },
+  {
+    "name": "Mox",
+    "url": "https://www.xmox.nl/",
+    "description": "A modern, all-in-one mail server with webmail and a clean admin interface — self-hosting email without the sprawl.",
+    "imageUrl": "https://www.xmox.nl/files/webmail-mailbox.png",
+    "fit": "contain"
+  },
+  {
+    "name": "Sourcehut",
+    "url": "https://sr.ht/",
+    "description": "A code forge built around mailing lists and plain HTML, with no JavaScript and pages that load in a blink.",
+    "screenshot": "https://git.sr.ht/~sircmpwn/hare"
+  },
+  {
+    "name": "gamja",
+    "url": "https://codeberg.org/emersion/gamja",
+    "description": "A simple, self-hostable IRC web client from the maker of soju — clean, focused, and free of clutter.",
+    "imageUrl": "https://fs.emersion.fr/protected/img/gamja/main.png"
+  },
+  {
+    "name": "Are.na",
+    "url": "https://www.are.na/",
+    "description": "A calm, ad-free place to collect and connect ideas, with an interface that stays out of the way.",
+    "screenshot": "https://www.are.na/explore"
+  },
+  {
+    "name": "Excalidraw",
+    "url": "https://excalidraw.com/",
+    "description": "Hand-drawn-style whiteboarding with a tiny toolbar and a fast canvas."
+  },
+  {
+    "name": "tldraw",
+    "url": "https://www.tldraw.com/",
+    "description": "An infinite canvas that feels physical — a benchmark for thoughtful interaction design."
+  },
+  {
+    "name": "Monkeytype",
+    "url": "https://monkeytype.com/",
+    "description": "A typing test stripped back to words, a caret, and quiet focus."
+  },
+  {
+    "name": "Squoosh",
+    "url": "https://squoosh.app/",
+    "description": "Drag, compare, download: a single-purpose image compressor that respects your time."
+  },
+  {
+    "name": "DevDocs",
+    "url": "https://devdocs.io/",
+    "description": "Hundreds of API references in one fast, searchable, offline-capable interface."
+  },
+  {
+    "name": "Rentry",
+    "url": "https://rentry.co/",
+    "description": "Markdown pastes with short links, no account required, in and out in seconds."
+  },
+  {
+    "name": "terminal.shop",
+    "url": "https://www.terminal.shop/",
+    "description": "Order coffee from your terminal — or a sparing web front. A joke executed with real polish."
+  },
+  {
+    "name": "PairDrop",
+    "url": "https://pairdrop.net/",
+    "description": "AirDrop for the web: instant local file and clipboard sharing between devices on the same network, with no account or cloud."
+  },
+  {
+    "name": "TiddlyWiki",
+    "url": "https://tiddlywiki.com/",
+    "description": "A non-linear personal wiki in a single HTML file — notes link both ways and stay with you."
+  },
+  {
+    "name": "SilverBullet",
+    "url": "https://silverbullet.md/",
+    "description": "A self-hosted, Markdown-based personal knowledge tool with a fast editor, wikilinks, and an extensible query language.",
+    "imageUrl": "https://silverbullet.md/media/stills/home-write.webp"
+  },
+  {
+    "name": "Memos",
+    "url": "https://www.usememos.com/",
+    "description": "A lightweight, self-hosted notes app for quick thoughts and daily journals.",
+    "imageUrl": "https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/previews/timeline-light.png"
+  },
+  {
+    "name": "Linkding",
+    "url": "https://linkding.link/",
+    "description": "A minimal, self-hostable bookmark manager with tags, full-text search, and automatic link archiving.",
+    "imageUrl": "https://linkding.link/linkding-screenshot.png"
+  },
+  {
+    "name": "PrivateBin",
+    "url": "https://privatebin.net/",
+    "description": "A minimalist, open-source pastebin where the server never sees your plaintext — encrypted in the browser."
+  },
+  {
+    "name": "HedgeDoc",
+    "url": "https://hedgedoc.org/",
+    "description": "Real-time collaborative Markdown notes with live preview, diagrams, and no account required on public instances.",
+    "imageUrl": "https://raw.githubusercontent.com/hedgedoc/hedgedoc/master/public/screenshot.png",
+    "fit": "contain"
+  },
+  {
+    "name": "IT-Tools",
+    "url": "https://it-tools.tech/",
+    "description": "A tidy collection of handy developer utilities in one fast, clutter-free page. Everything runs locally in your browser."
+  },
+  {
+    "name": "Uptime Kuma",
+    "url": "https://uptime.kuma.pet/",
+    "description": "A self-hosted uptime monitor with a clean dashboard, 90+ notification services, and friendly status pages.",
+    "imageUrl": "https://uptime.kuma.pet/img/light.jpg"
+  },
+  {
+    "name": "Actual Budget",
+    "url": "https://actualbudget.org/",
+    "description": "A local-first, open-source budgeting app with envelope budgeting, fast sync, and no tracking.",
+    "imageUrl": "https://actualbudget.org/img/homepage/actual-main-budget.webp",
+    "fit": "contain"
+  },
+  {
+    "name": "Vikunja",
+    "url": "https://vikunja.io/",
+    "description": "An open-source to-do and project management app with lists, boards, Gantt views, and a fast, self-hostable core.",
+    "imageUrl": "https://vikunja.io/_astro/02-task-list.D6f42-ar_Z1aamXE.png",
+    "fit": "contain"
+  },
+  {
+    "name": "Bear Blog",
+    "url": "https://bearblog.dev/",
+    "description": "A no-nonsense blogging platform: tiny pages, no trackers, and a pleasant editor.",
+    "imageUrl": "https://bear-images.sfo2.cdn.digitaloceanspaces.com/pseudosingleton/53pm.webp"
+  },
+  {
+    "name": "Mataroa",
+    "url": "https://mataroa.blog/",
+    "description": "A minimalist blogging service with a clean writing desk and no engagement metrics.",
+    "imageUrl": "https://plaintextproject.online/images/mataroa/mataroa-sample-post-editing.png"
+  },
+  {
+    "name": "wttr.in",
+    "url": "https://wttr.in/",
+    "description": "Weather in the browser or terminal, drawn in ANSI colour and plain text. Charmingly minimal."
+  },
+  {
     "name": "suckless.org",
     "url": "https://suckless.org/",
     "description": "Home of dwm, st, dmenu, and a stubborn belief in small, auditable C. Where the philosophy gets its name."
@@ -18,11 +167,6 @@
     "name": "Dan Luu",
     "url": "https://danluu.com/",
     "description": "Plain HTML, zero JavaScript, and some of the sharpest long-form writing on engineering and organisations."
-  },
-  {
-    "name": "Sourcehut",
-    "url": "https://sr.ht/",
-    "description": "A code forge built around mailing lists and plain HTML, with no JavaScript and pages that load in a blink."
   },
   {
     "name": "1kB Club",
@@ -50,11 +194,6 @@
     "description": "Friendly, practical writing on debugging, networking, and systems, on a fast hand-made site."
   },
   {
-    "name": "gamja",
-    "url": "https://codeberg.org/emersion/gamja",
-    "description": "A simple, self-hostable IRC web client from the maker of soju — clean, focused, and free of clutter."
-  },
-  {
     "name": "1MB Club",
     "url": "https://1mb.club/",
     "description": "A growing collection of performance-focused web pages that each weigh less than a megabyte."
@@ -78,11 +217,6 @@
     "name": "Idle Words",
     "url": "https://idlewords.com/",
     "description": "Maciej Cegłowski's essays and talks: funny, furious, and set in bare HTML."
-  },
-  {
-    "name": "Mox",
-    "url": "https://www.xmox.nl/",
-    "description": "A modern, all-in-one mail server with webmail and a clean admin interface — self-hosting email without the sprawl."
   },
   {
     "name": "512KB Club",
@@ -110,11 +244,6 @@
     "description": "Decades of essays on startups and thinking, in dense HTML that loads before you blink."
   },
   {
-    "name": "Miniflux",
-    "url": "https://miniflux.app/",
-    "description": "A minimalist, opinionated feed reader you can self-host: one binary, keyboard shortcuts, and a calm reading view."
-  },
-  {
     "name": "No-JS Club",
     "url": "https://no-js.club/",
     "description": "A directory of sites that work perfectly without JavaScript."
@@ -138,11 +267,6 @@
     "name": "Fabien Sanglard",
     "url": "https://fabiensanglard.net/",
     "description": "Deep dives into game engines and graphics history, with clean retro typography and no nonsense."
-  },
-  {
-    "name": "Bear Blog",
-    "url": "https://bearblog.dev/",
-    "description": "A no-nonsense blogging platform: tiny pages, no trackers, and a pleasant editor."
   },
   {
     "name": "Wiby",
@@ -170,19 +294,9 @@
     "description": "A solar-powered magazine that shrinks its design to match the weather and the available energy."
   },
   {
-    "name": "Mataroa",
-    "url": "https://mataroa.blog/",
-    "description": "A minimalist blogging service with a clean writing desk and no engagement metrics."
-  },
-  {
     "name": "Marginalia Search",
     "url": "https://marginalia-search.com/",
     "description": "An independent search engine that favours plain, text-heavy, non-commercial pages."
-  },
-  {
-    "name": "wttr.in",
-    "url": "https://wttr.in/",
-    "description": "Weather in the browser or terminal, drawn in ANSI colour and plain text. Charmingly minimal."
   },
   {
     "name": "The Monospace Web",
@@ -193,11 +307,6 @@
     "name": "Gwern",
     "url": "https://gwern.net/",
     "description": "An endlessly deep personal wiki with typography and tooling crafted for long reading."
-  },
-  {
-    "name": "Monkeytype",
-    "url": "https://monkeytype.com/",
-    "description": "A typing test stripped back to words, a caret, and quiet focus."
   },
   {
     "name": "Personalsit.es",
@@ -220,11 +329,6 @@
     "description": "Short, direct essays and book notes on a plain, generous personal site."
   },
   {
-    "name": "Excalidraw",
-    "url": "https://excalidraw.com/",
-    "description": "Hand-drawn-style whiteboarding with a tiny toolbar and a fast canvas."
-  },
-  {
     "name": "Brutalist Websites",
     "url": "https://brutalistwebsites.com/",
     "description": "A gallery celebrating raw, unpolished, and intentionally ugly design."
@@ -235,38 +339,8 @@
     "description": "Visual essays on backend engineering — hash tables, load balancers — drawn with care and playful clarity."
   },
   {
-    "name": "tldraw",
-    "url": "https://www.tldraw.com/",
-    "description": "An infinite canvas that feels physical — a benchmark for thoughtful interaction design."
-  },
-  {
     "name": "Motherfucking Website",
     "url": "https://motherfuckingwebsite.com/",
     "description": "The classic rant against bloated sites: a handful of CSS rules, and perfectly readable text."
-  },
-  {
-    "name": "Rentry",
-    "url": "https://rentry.co/",
-    "description": "Markdown pastes with short links, no account required, in and out in seconds."
-  },
-  {
-    "name": "Squoosh",
-    "url": "https://squoosh.app/",
-    "description": "Drag, compare, download: a single-purpose image compressor that respects your time."
-  },
-  {
-    "name": "DevDocs",
-    "url": "https://devdocs.io/",
-    "description": "Hundreds of API references in one fast, searchable, offline-capable interface."
-  },
-  {
-    "name": "Are.na",
-    "url": "https://www.are.na/",
-    "description": "A calm, ad-free place to collect and connect ideas, with an interface that stays out of the way."
-  },
-  {
-    "name": "terminal.shop",
-    "url": "https://www.terminal.shop/",
-    "description": "Order coffee from your terminal — or a sparing web front. A joke executed with real polish."
   }
 ]

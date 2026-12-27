@@ -1,8 +1,8 @@
 # elegant
 
-_A gallery of elegant web design_ — in the spirit of r/unixporn and r/unixart, but for websites.
+_A gallery of elegant web design_ — minimal web apps first, with room for great hand-made sites too.
 
-A hand-picked, uncategorized gallery of minimal, suckless, and quietly beautiful web design and web apps, each shown with an 800×500 screenshot. Built with [Astro](https://astro.build/) and output as plain static files for Cloudflare. No client-side JavaScript, no web fonts, no analytics, one hand-written stylesheet.
+A hand-picked, uncategorized gallery of minimal, suckless, and quietly beautiful web apps and sites, each shown with an 800×500 screenshot. App entries show the app itself, not its marketing homepage or repository page. Built with [Astro](https://astro.build/) and output as plain static files for Cloudflare. No client-side JavaScript, no web fonts, no analytics, one hand-written stylesheet.
 
 ## Local development
 
@@ -15,7 +15,7 @@ npm run preview  # preview the production build
 
 Requires Node 22.23.4 or newer (pinned in `.nvmrc`).
 
-## Adding a site
+## Adding a site or app
 
 ### Quick way
 
@@ -40,6 +40,22 @@ npm run add -- example.com --name "Example" --description "A tiny, fast site wor
 
    The thumbnail filename is derived from the hostname (`example-com.webp`). If the hostname slug is already taken — or you want a different name — add `"image": "my-custom-name"` and save `public/thumbs/my-custom-name.webp`.
 
+   For web apps, the homepage is often not the best view. Optional fields control the thumbnail source:
+
+   ```json
+   {
+     "name": "Miniflux",
+     "url": "https://miniflux.app/",
+     "description": "A minimalist, opinionated feed reader.",
+     "imageUrl": "https://miniflux.app/images/entry_view.png",
+     "fit": "contain"
+   }
+   ```
+
+   - `screenshot` — page URL to capture instead of `url` (for example a public app view).
+   - `imageUrl` — direct image URL to download (for example an official app screenshot).
+   - `fit` — `"cover"` (default, fills the frame) or `"contain"` (pads tall screenshots onto white so the whole UI stays visible).
+
 2. Fetch the missing screenshot:
 
    ```sh
@@ -49,7 +65,7 @@ npm run add -- example.com --name "Example" --description "A tiny, fast site wor
 
    Or drop your own 800×500 image into `public/thumbs/<name>.webp` — the script leaves existing files alone.
 
-Thumbnails are fetched from [thum.io](https://thum.io/) and converted to WebP with `sharp`; when thum.io returns a blocked or blank page, the scripts fall back to Microlink for that screenshot. They are committed to the repo, so the deployed site makes no third-party requests. `npm run add` and `npm run thumbs` use the screenshot services at add-time only.
+Thumbnails are fetched from [thum.io](https://thum.io/) and converted to WebP with `sharp`; when thum.io returns a blocked or blank page, the scripts fall back to Microlink for that screenshot. Entries with `imageUrl` download that image directly, and entries with `screenshot` capture that page instead of the main URL. They are committed to the repo, so the deployed site makes no third-party requests. `npm run add` and `npm run thumbs` use the screenshot services at add-time only.
 
 ## Deploying to Cloudflare
 
@@ -84,7 +100,7 @@ npx wrangler deploy
 
 ```text
 src/
-  data/sites.json           # the gallery entries (name, url, description, optional image)
+  data/sites.json           # the gallery entries (name, url, description, optional image/screenshot/imageUrl/fit)
   data/sites.ts             # types, hostname slugs and thumbnail-name helpers
   layouts/Base.astro        # HTML shell, meta tags, skip link
   components/Header.astro

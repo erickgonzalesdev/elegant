@@ -28,13 +28,15 @@ async function worker() {
     const file = thumbFor(site);
     const dest = path.join(THUMBS_DIR, file);
     try {
-      const info = await downloadThumb(site.url, dest);
-      const via = info.source === 'microlink' ? ', fallback microlink' : '';
+      const info = await downloadThumb(site, dest);
+      let via = '';
+      if (info.source === 'microlink') via = ', fallback microlink';
+      else if (info.source === 'imageUrl') via = ', official image';
       console.log(
         `  ok   ${file} (${info.width}x${info.height}, ${(info.bytes / 1024).toFixed(0)} KB${via}) <- ${site.name}`,
       );
     } catch (err) {
-      console.error(`  FAIL ${file} <- ${site.url}: ${err.message}`);
+      console.error(`  FAIL ${file} <- ${site.screenshot || site.imageUrl || site.url}: ${err.message}`);
       failures.push({ site, err });
     }
   }

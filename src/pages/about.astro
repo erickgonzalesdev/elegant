@@ -9,21 +9,26 @@ const sourceUrl = REPO_URL ? `${REPO_URL}/blob/main/src/data/sites.json` : '';
 
 <Base
   title="About"
-  description="What elegant is, what gets included, and how to add a site."
+  description="What elegant is, what gets included, and how to add an app or site."
 >
   <header class="page-head">
     <p class="eyebrow"><a href={href('')}>Gallery</a> / About</p>
     <h1>About</h1>
-    <p class="lede">A small gallery of websites that do more with less.</p>
+    <p class="lede">A small gallery of web apps and sites that do more with less.</p>
   </header>
 
   <div class="prose">
     <h2>What this is</h2>
     <p>
-      elegant is a hand-picked gallery of {sites.length} sites and web apps that embody
+      elegant is a hand-picked gallery of {sites.length} web apps and sites that embody
       minimalism, the suckless philosophy, or plain old-fashioned craft. Think of it as
       r/unixporn or r/unixart for elegant web design: some are famous, some are small personal
       corners of the web, and all of them are worth a click.
+    </p>
+    <p>
+      The focus is on web apps — tools you actually use — with room for the best hand-made
+      sites too. App entries show the app itself, not its marketing homepage or repository
+      page.
     </p>
     <p>
       It is not a ranking and there are no scores. If a site is here, it earned its place by
@@ -69,7 +74,9 @@ const sourceUrl = REPO_URL ? `${REPO_URL}/blob/main/src/data/sites.json` : '';
       <code>npm run thumbs</code> to fetch any missing screenshots — or run
       <code>{'npm run add -- <url>'}</code> to screenshot the site and append the entry in one
       step. Thumbnails are named after the hostname by default; use the optional
-      <code>image</code> field to pick another name.
+      <code>image</code> field to pick another name. If an app is best shown at a specific
+      view, or only has an official screenshot, add the optional <code>screenshot</code> or
+      <code>imageUrl</code> field (and <code>fit: "contain"</code> for tall images).
     </p>
 
     <h2>Colophon</h2>

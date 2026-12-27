@@ -11,14 +11,23 @@ import {
   writeSites,
 } from './lib.mjs';
 
-const USAGE = `Usage: npm run add -- <url> [--name "..."] [--description "..."] [--image custom-name]
+const USAGE = `Usage: npm run add -- <url> [options]
+
+Options:
+  -n, --name "..."        Display name (defaults to page title)
+  -d, --description "..." One-line description (defaults to meta description)
+      --image name        Custom thumbnail filename (without extension)
+      --screenshot URL    Page to screenshot instead of <url>
+      --image-url URL     Direct image URL to use for the thumbnail
+      --fit cover|contain How to fit the source into 800x500 (default: cover)
 
 Examples:
   npm run add -- https://example.com/
   npm run add -- example.com --name "Example" --description "A tiny, fast site worth seeing."
 
-The script fetches a screenshot into public/thumbs/, reads <title> and meta description
-when not provided, and appends the entry to src/data/sites.json.`;
+The script fetches an 800x500 thumbnail into public/thumbs/, reads <title> and meta
+description when not provided, and appends the entry to src/data/sites.json. Use
+--screenshot or --image-url for apps whose landing page is not the best view.`;
 
 function parseArgs(argv) {
   const args = { positional: [] };
@@ -27,6 +36,9 @@ function parseArgs(argv) {
     if (arg === '--name' || arg === '-n') args.name = argv[++i];
     else if (arg === '--description' || arg === '-d') args.description = argv[++i];
     else if (arg === '--image') args.image = argv[++i];
+    else if (arg === '--screenshot') args.screenshot = argv[++i];
+    else if (arg === '--image-url') args.imageUrl = argv[++i];
+    else if (arg === '--fit') args.fit = argv[++i];
     else if (arg === '--help' || arg === '-h') args.help = true;
     else args.positional.push(arg);
   }
@@ -85,6 +97,29 @@ try {
   process.exit(1);
 }
 
+if (args.screenshot) {
+  try {
+    args.screenshot = normalizeUrl(args.screenshot);
+  } catch {
+    console.error(`Not a valid --screenshot URL: ${args.screenshot}`);
+    process.exit(1);
+  }
+}
+
+if (args.imageUrl) {
+  try {
+    args.imageUrl = new URL(args.imageUrl).toString();
+  } catch {
+    console.error(`Not a valid --image-url: ${args.imageUrl}`);
+    process.exit(1);
+  }
+}
+
+if (args.fit && args.fit !== 'cover' && args.fit !== 'contain') {
+  console.error('--fit must be "cover" or "contain"');
+  process.exit(1);
+}
+
 const sites = readSites();
 const normalized = (value) => value.replace(/\/+$/, '');
 if (sites.some((site) => normalized(site.url) === normalized(url))) {
@@ -110,15 +145,23 @@ if (!image) {
   }
 }
 
-const entry = { name, url, description, ...(image ? { image } : {}) };
+const entry = {
+  name,
+  url,
+  description,
+  ...(image ? { image } : {}),
+  ...(args.screenshot ? { screenshot: args.screenshot } : {}),
+  ...(args.imageUrl ? { imageUrl: args.imageUrl } : {}),
+  ...(args.fit ? { fit: args.fit } : {}),
+};
 const file = thumbFor(entry);
 const dest = path.join(THUMBS_DIR, file);
 
-console.log(`Fetching thumbnail for ${url} …`);
+console.log(`Fetching thumbnail for ${entry.screenshot || entry.imageUrl || url} …`);
 try {
-  const info = await downloadThumb(url, dest);
+  const info = await downloadThumb(entry, dest);
   console.log(
-    `Saved public/thumbs/${file} (${info.width}x${info.height}, ${(info.bytes / 1024).toFixed(0)} KB)`,
+    `Saved public/thumbs/${file} (${info.width}x${info.height}, ${(info.bytes / 1024).toFixed(0)} KB via ${info.source})`,
   );
 } catch (err) {
   console.error(`Thumbnail failed: ${err.message}`);
