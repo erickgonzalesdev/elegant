@@ -4,15 +4,15 @@ import { href, REPO_URL } from '../lib/site';
 import { sites } from '../data/sites';
 
 const submitUrl = REPO_URL ? `${REPO_URL}/issues/new?template=suggest.yml` : '';
-const sourceUrl = REPO_URL ? `${REPO_URL}/blob/main/src/data/sites.ts` : '';
+const sourceUrl = REPO_URL ? `${REPO_URL}/blob/main/src/data/sites.json` : '';
 ---
 
 <Base
   title="About"
-  description="What elegant is, what gets included, and how to suggest a site."
+  description="What elegant is, what gets included, and how to add a site."
 >
   <header class="page-head">
-    <p class="eyebrow"><a href={href('')}>Index</a> / About</p>
+    <p class="eyebrow"><a href={href('')}>Gallery</a> / About</p>
     <h1>About</h1>
     <p class="lede">A small gallery of websites that do more with less.</p>
   </header>
@@ -54,7 +54,7 @@ const sourceUrl = REPO_URL ? `${REPO_URL}/blob/main/src/data/sites.ts` : '';
       </li>
     </ol>
 
-    <h2>Suggest a site</h2>
+    <h2>Add a site</h2>
     {
       submitUrl && (
         <p>
@@ -64,21 +64,25 @@ const sourceUrl = REPO_URL ? `${REPO_URL}/blob/main/src/data/sites.ts` : '';
       )
     }
     <p>
-      Every entry lives in a single file: {sourceUrl ? <a href={sourceUrl}><code>src/data/sites.ts</code></a> : <code>src/data/sites.ts</code>}.
-      Add an object with a name, URL, category, and a one-line description. Keep it short and
-      honest.
+      Every entry lives in one file: {sourceUrl ? <a href={sourceUrl}><code>src/data/sites.json</code></a> : <code>src/data/sites.json</code>}.
+      Add an object with a name, URL, and a one-line description, then run
+      <code>npm run thumbs</code> to fetch any missing screenshots — or run
+      <code>{'npm run add -- <url>'}</code> to screenshot the site and append the entry in one
+      step. Thumbnails are named after the hostname by default; use the optional
+      <code>image</code> field to pick another name.
     </p>
 
     <h2>Colophon</h2>
     <p>
       Built with <a href="https://astro.build/">Astro</a> and served as static files from
-      Cloudflare Pages. No client-side JavaScript, no web fonts, no analytics, no cookies. One
+      Cloudflare. No client-side JavaScript, no web fonts, no analytics, no cookies. One
       hand-written stylesheet handles everything, and light or dark mode follows your system
       preference.
     </p>
     <p>
       The whole gallery is available as <a href={href('sites.json')}>sites.json</a> if you
-      want to remix or reuse it.
+      want to remix or reuse it. Thumbnails are 800×500 WebP screenshots captured ahead of
+      time and committed with the site.
     </p>
   </div>
 </Base>

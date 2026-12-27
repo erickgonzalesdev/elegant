@@ -2,7 +2,7 @@
 
 _A gallery of elegant web design_ — in the spirit of r/unixporn and r/unixart, but for websites.
 
-A hand-picked collection of minimal, suckless, and quietly beautiful web design and web apps. Built with [Astro](https://astro.build/) and output as plain static files for Cloudflare Pages. No client-side JavaScript, no web fonts, no analytics, one hand-written stylesheet.
+A hand-picked, uncategorized gallery of minimal, suckless, and quietly beautiful web design and web apps, each shown with an 800×500 screenshot. Built with [Astro](https://astro.build/) and output as plain static files for Cloudflare. No client-side JavaScript, no web fonts, no analytics, one hand-written stylesheet.
 
 ## Local development
 
@@ -14,6 +14,42 @@ npm run preview  # preview the production build
 ```
 
 Requires Node 22.23.4 or newer (pinned in `.nvmrc`).
+
+## Adding a site
+
+### Quick way
+
+```sh
+npm run add -- https://example.com/
+npm run add -- example.com --name "Example" --description "A tiny, fast site worth seeing."
+```
+
+`npm run add` grabs an 800×500 screenshot into `public/thumbs/<host-slug>.webp`, reads the page title and meta description when you don't pass them, and appends the entry to `src/data/sites.json`. Review the auto-filled name/description afterwards — hand-written ones are always better.
+
+### Manual way
+
+1. Add an entry to `src/data/sites.json`:
+
+   ```json
+   {
+     "name": "Example",
+     "url": "https://example.com/",
+     "description": "A tiny, fast site worth seeing."
+   }
+   ```
+
+   The thumbnail filename is derived from the hostname (`example-com.webp`). If the hostname slug is already taken — or you want a different name — add `"image": "my-custom-name"` and save `public/thumbs/my-custom-name.webp`.
+
+2. Fetch the missing screenshot:
+
+   ```sh
+   npm run thumbs          # only downloads missing thumbnails
+   npm run thumbs -- --force   # re-fetch all of them
+   ```
+
+   Or drop your own 800×500 image into `public/thumbs/<name>.webp` — the script leaves existing files alone.
+
+Thumbnails are fetched from [thum.io](https://thum.io/) and converted to WebP with `sharp`; when thum.io returns a blocked or blank page, the scripts fall back to Microlink for that screenshot. They are committed to the repo, so the deployed site makes no third-party requests. `npm run add` and `npm run thumbs` use the screenshot services at add-time only.
 
 ## Deploying to Cloudflare
 
@@ -44,39 +80,27 @@ npm run build
 npx wrangler deploy
 ```
 
-## Adding or editing a site
-
-Everything lives in one file: [`src/data/sites.ts`](src/data/sites.ts).
-
-```ts
-{
-  name: 'Example',
-  url: 'https://example.com/',
-  category: 'minimal', // suckless | minimal | elegant | reading | apps | small-web
-  description: 'One or two sentences on why it is great.',
-  // featured: true,   // optional: appears in "Start here" on the homepage
-}
-```
-
-Categories and their blurbs are defined at the top of the same file. The homepage, category pages, and `/sites.json` are all generated from this data.
-
 ## Structure
 
 ```text
 src/
-  data/sites.ts             # the whole gallery (54 sites, 6 categories)
+  data/sites.json           # the gallery entries (name, url, description, optional image)
+  data/sites.ts             # types, hostname slugs and thumbnail-name helpers
   layouts/Base.astro        # HTML shell, meta tags, skip link
   components/Header.astro
   components/Footer.astro
-  components/SiteList.astro # numbered list of entries
-  pages/index.astro         # hero, Start here picks, all categories
-  pages/category/[category].astro
+  pages/index.astro         # hero + simple thumbnail gallery
   pages/about.astro
   pages/404.astro
-  pages/sites.json.ts       # machine-readable catalogue
+  pages/sites.json.ts       # machine-readable gallery
   styles/global.css         # the only stylesheet
   lib/site.ts               # base-path helper and site constants
+scripts/
+  add-site.mjs              # `npm run add -- <url>` (metadata + thumbnail + entry)
+  thumbs.mjs                # `npm run thumbs` (fetch missing screenshots)
+  lib.mjs                   # shared thumbnail helpers
 public/
+  thumbs/                   # committed 800x500 WebP screenshots
   favicon.svg
 .nvmrc                      # Node version for Cloudflare
 wrangler.jsonc              # Cloudflare static assets config (serves dist/)
@@ -84,4 +108,4 @@ wrangler.jsonc              # Cloudflare static assets config (serves dist/)
 
 ## Licence
 
-The code is yours to reuse. Site descriptions are original text; linked sites belong to their respective owners. No affiliation is implied.
+The code is yours to reuse. Site descriptions are original text; linked sites and their screenshots belong to their respective owners. No affiliation is implied.

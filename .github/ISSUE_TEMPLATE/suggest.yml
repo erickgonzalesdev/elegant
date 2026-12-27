@@ -1,5 +1,5 @@
 name: Suggest a site
-description: Recommend a minimal, suckless, or elegant site or web app.
+description: Recommend a minimal, suckless, or elegant site or web app for the gallery.
 title: "Site suggestion: "
 labels: ["suggestion"]
 body:
@@ -8,19 +8,6 @@ body:
     attributes:
       label: URL
       placeholder: https://example.com
-    validations:
-      required: true
-  - type: dropdown
-    id: category
-    attributes:
-      label: Category
-      options:
-        - Suckless
-        - Minimal
-        - Elegant
-        - Reading
-        - Apps
-        - Small web
     validations:
       required: true
   - type: textarea
