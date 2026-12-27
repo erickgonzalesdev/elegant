@@ -15,32 +15,33 @@ npm run preview  # preview the production build
 
 Requires Node 22.23.4 or newer (pinned in `.nvmrc`).
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare
 
-This is a fully static site: no adapter, no functions, no server runtime. Build command `npm run build`, output directory `dist`.
+This is a fully static site: no adapter, no functions, no server runtime. `wrangler.jsonc` tells Wrangler to publish `dist/` as static assets and serve `404.html` for unknown paths.
 
-### Git integration (recommended)
+### Git integration (Workers Builds)
 
 1. The repository is already on GitHub at https://github.com/erickgonzalesdev/elegant.
-2. In the Cloudflare dashboard, open **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
+2. In the Cloudflare dashboard, open **Workers & Pages → Create** and connect the repository.
 3. Use these build settings:
-   - **Framework preset**: Astro (or None)
    - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
+   - **Deploy command**: `npx wrangler deploy`
    - **Node version**: read from `.nvmrc` (22.24.0); you can also set `NODE_VERSION=22` in the project's environment variables
 4. Save and deploy. Every push to the production branch redeploys automatically, and pull requests get preview URLs.
+
+If you created a classic **Pages** project instead, set the build command to `npm run build` and the build output directory to `dist`, or deploy directly with `npx wrangler pages deploy dist --project-name elegant`.
 
 Optional environment variables:
 
 - `PUBLIC_REPO_URL` — defaults to `https://github.com/erickgonzalesdev/elegant`. Override if you fork or rename the repo; enables the "Suggest" link in the header and the GitHub link in the footer.
 - `SITE` — e.g. `https://elegant.example.com`. Overrides the canonical site URL if you attach a custom domain.
-- `BASE_PATH` — only needed if you serve the site from a sub-path; leave unset for Cloudflare Pages.
+- `BASE_PATH` — only needed if you serve the site from a sub-path; leave unset for Cloudflare.
 
-### Direct upload with Wrangler
+### Direct deploy
 
 ```sh
 npm run build
-npx wrangler pages deploy dist --project-name elegant
+npx wrangler deploy
 ```
 
 ## Adding or editing a site
@@ -77,7 +78,8 @@ src/
   lib/site.ts               # base-path helper and site constants
 public/
   favicon.svg
-.nvmrc                      # Node version for Cloudflare Pages
+.nvmrc                      # Node version for Cloudflare
+wrangler.jsonc              # Cloudflare static assets config (serves dist/)
 ```
 
 ## Licence
